@@ -1,0 +1,15 @@
+<DOCTYPE html>
+<html>
+<head>
+<title> ajith profile </title>
+</head>
+<body>
+<h1> NAME:S.ajith kumar</h1>
+<h1> AGE:52</h1>
+<h1> BLOODGROUP:a1-ve</h1>
+<h1>FATHERNAME:Subbaramani</h1>
+<h1>PHONE NUMBER:9585525781</h1>
+<h1>LIKE GAME:cricket</h1>
+<img src="C:\Users\Hope3\Downloads\ak.jpg"C:\Users\Hope3\Downloads\ak.jpg""C:\Users\Hope3\Downloads\ak.jpg""C:\Users\Hope3\Downloads\ak.jpg"" height=400,width=900">
+<body>
+<html>
