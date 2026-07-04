@@ -1,293 +1,340 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Priya Dharshini | Portfolio</title>
-    <style>
-        :root {
-            --bg: #f5f7fb;
-            --surface: #ffffff;
-            --primary: #005b96;
-            --accent: #00a896;
-            --text: #1f2937;
-            --muted: #6b7280;
-            --radius: 20px;
-            --shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priya Dharshini | Professional Portfolio</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --surface: #101b2d;
+      --surface-2: #16253a;
+      --primary: #5eead4;
+      --primary-dark: #0f766e;
+      --text: #f8fafc;
+      --muted: #a8b3c7;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 20px 60px rgba(0,0,0,0.25);
+      --radius: 24px;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg), #17253d 45%, #0f172a);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
 
-        body {
-            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-        }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
 
-        img {
-            max-width: 100%;
-            display: block;
-        }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: rgba(8, 15, 28, 0.75);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      position: sticky;
+      top: 16px;
+      z-index: 10;
+      margin-bottom: 22px;
+    }
+    .nav .brand { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 18px; color: var(--muted); }
+    .nav-links a:hover { color: var(--primary); }
 
-        .page {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 30px 24px 60px;
-        }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 26px;
+      padding: 34px;
+      background: linear-gradient(135deg, rgba(94,234,212,0.16), rgba(15,118,110,0.12));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(94,234,212,0.28), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content h1 {
+      font-size: clamp(2rem, 3.4vw, 3.2rem);
+      margin-bottom: 14px;
+      line-height: 1.1;
+    }
+    .hero-content p { color: var(--muted); font-size: 1.05rem; max-width: 700px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--primary); color: #052e2b; }
+    .btn-secondary { background: rgba(255,255,255,0.08); border: 1px solid var(--border); }
 
-        header {
-            display: grid;
-            gap: 24px;
-            padding: 40px 36px;
-            background: linear-gradient(135deg, #005b96 0%, #00a896 100%);
-            color: white;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-        }
+    .hero-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+    .hero-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 2px solid rgba(255,255,255,0.16);
+    }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .stat {
+      background: rgba(255,255,255,0.05);
+      padding: 12px;
+      border-radius: 14px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.1rem; color: var(--primary); }
 
-        .hero {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
+    section { margin-top: 24px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .section-title {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+    .section-text { color: var(--muted); margin-bottom: 18px; }
 
-        .hero h1 {
-            font-size: clamp(2.5rem, 4vw, 4rem);
-            letter-spacing: -0.05em;
-        }
+    .about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; }
+    .info-list { display: grid; gap: 12px; }
+    .info-item {
+      background: rgba(255,255,255,0.04);
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
 
-        .hero p {
-            max-width: 720px;
-            font-size: 1.05rem;
-            opacity: 0.92;
-        }
+    .skills-grid, .services-grid, .projects-grid { display: grid; gap: 16px; }
+    .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
+    .skill-card, .service-card, .project-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .skill-card h3, .service-card h3, .project-card h3 { margin-bottom: 8px; }
+    .skill-card p, .service-card p, .project-card p { color: var(--muted); }
 
-        .button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 14px 24px;
-            border-radius: 999px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
+    .project-card a { display: inline-block; margin-top: 12px; color: var(--primary); font-weight: 600; }
 
-        .button-primary {
-            background: white;
-            color: var(--primary);
-        }
+    .contact-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 18px; }
+    form { display: grid; gap: 12px; }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    button {
+      border: none;
+      cursor: pointer;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #052e2b;
+      font-weight: 700;
+    }
 
-        .button-secondary {
-            background: rgba(255,255,255,0.16);
-            color: white;
-            border: 1px solid rgba(255,255,255,0.24);
-        }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 30px 0 10px;
+      font-size: 0.95rem;
+    }
 
-        .button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
-        }
+    @media (max-width: 900px) {
+      .hero, .about-grid, .contact-layout { grid-template-columns: 1fr; }
+      .services-grid, .projects-grid { grid-template-columns: 1fr; }
+    }
 
-        .grid {
-            display: grid;
-            gap: 24px;
-        }
-
-        .card {
-            background: var(--surface);
-            border-radius: var(--radius);
-            padding: 32px;
-            box-shadow: var(--shadow);
-        }
-
-        .section-title {
-            font-size: 1.5rem;
-            margin-bottom: 18px;
-            color: var(--primary);
-        }
-
-        .section-intro {
-            color: var(--muted);
-            margin-bottom: 24px;
-        }
-
-        .profile-list,
-        .skill-list,
-        .project-list {
-            display: grid;
-            gap: 14px;
-        }
-
-        .profile-item,
-        .skill-item,
-        .project-item {
-            background: #f8fafc;
-            border-radius: 16px;
-            padding: 18px 20px;
-            border: 1px solid #e2e8f0;
-        }
-
-        .skill-item {
-            display: grid;
-            gap: 10px;
-        }
-
-        .skill-bar {
-            height: 10px;
-            width: 100%;
-            background: #e2e8f0;
-            border-radius: 999px;
-            overflow: hidden;
-        }
-
-        .skill-level {
-            height: 100%;
-            background: var(--accent);
-            border-radius: inherit;
-        }
-
-        .project-title {
-            font-size: 1.1rem;
-            margin-bottom: 8px;
-            font-weight: 700;
-        }
-
-        .project-description {
-            color: var(--muted);
-            margin-bottom: 14px;
-        }
-
-        .project-label {
-            display: inline-block;
-            color: #0f172a;
-            background: #dbeafe;
-            padding: 8px 12px;
-            border-radius: 999px;
-            font-size: 0.9rem;
-        }
-
-        footer {
-            margin-top: 32px;
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.95rem;
-        }
-
-        @media (min-width: 860px) {
-            .hero {
-                grid-template-columns: 1fr auto;
-                align-items: center;
-            }
-
-            .grid-2 {
-                grid-template-columns: 1.25fr 0.9fr;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .page { padding: 24px 16px 40px; }
-            header { padding: 32px 24px; }
-        }
-    </style>
+    @media (max-width: 700px) {
+      .nav { flex-direction: column; gap: 10px; border-radius: 20px; }
+      .nav-links { flex-wrap: wrap; justify-content: center; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .hero { padding: 24px; }
+      .card { padding: 20px; }
+    }
+  </style>
 </head>
 <body>
-    <div class="page">
-        <header>
-            <div class="hero">
-                <div>
-                    <p style="font-size:0.95rem; letter-spacing:0.15em; text-transform:uppercase; opacity:0.8;">Professional Portfolio</p>
-                    <h1>Hi, I'm Priya Tharshini</h1>
-                    <p>I build modern, responsive websites and user-first web applications with clean UI design, thoughtful interactions, and accessible code.</p>
-                </div>
-                <div class="hero-actions">
-                    <a href="#contact" class="button button-primary">Contact Me</a>
-                    <a href="#projects" class="button button-secondary">View Projects</a>
-                </div>
-            </div>
-        </header>
+  <div class="container">
+    <nav class="nav">
+      <a href="#" class="brand">Priya Dharshini</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
 
-        <div class="grid grid-2" style="margin-top: 28px; gap: 28px;">
-            <section class="card">
-                <h2 class="section-title">About Me</h2>
-                <p class="section-intro">I am a web developer with strong skills in HTML, CSS, and JavaScript. I enjoy turning ideas into polished digital experiences and learning new front-end techniques every day.</p>
-                <div class="profile-list">
-                    <div class="profile-item"><strong>Location:</strong> Chennai, India</div>
-                    <div class="profile-item"><strong>Role:</strong> Front-End Developer</div>
-                    <div class="profile-item"><strong>Education:</strong> Undergraduate student in Computer Science</div>
-                    <div class="profile-item"><strong>Focus:</strong> Responsive design, clean code, and user-centered experiences</div>
-                </div>
-            </section>
-
-            <section class="card">
-                <h2 class="section-title">Skills</h2>
-                <div class="skill-list">
-                    <div class="skill-item">
-                        <div><strong>HTML</strong></div>
-                        <div class="skill-bar"><div class="skill-level" style="width: 95%;"></div></div>
-                    </div>
-                    <div class="skill-item">
-                        <div><strong>CSS</strong></div>
-                        <div class="skill-bar"><div class="skill-level" style="width: 90%;"></div></div>
-                    </div>
-                    <div class="skill-item">
-                        <div><strong>JavaScript</strong></div>
-                        <div class="skill-bar"><div class="skill-level" style="width: 80%;"></div></div>
-                    </div>
-                    <div class="skill-item">
-                        <div><strong>Responsive Design</strong></div>
-                        <div class="skill-bar"><div class="skill-level" style="width: 88%;"></div></div>
-                    </div>
-                </div>
-            </section>
+    <header class="hero">
+      <div class="hero-content">
+        <p style="text-transform:uppercase; letter-spacing:0.25em; color:var(--primary); font-size:0.85rem; margin-bottom:10px;">Creative Front-End Developer</p>
+        <h1>I build elegant websites that feel premium and perform beautifully.</h1>
+        <p>I design and develop modern, responsive websites with a strong focus on user experience, clean visuals, and smooth interaction. My goal is to turn ideas into polished digital experiences that leave a lasting impression.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-secondary">Hire Me</a>
         </div>
+      </div>
 
-        <section id="projects" class="card" style="margin-top: 24px;">
-            <h2 class="section-title">Featured Projects</h2>
-            <p class="section-intro">A selection of recent work showcasing clean design, responsive layouts, and front-end development skills.</p>
-            <div class="project-list">
-                <div class="project-item">
-                    <div class="project-title">Portfolio Website</div>
-                    <div class="project-description">A modern personal portfolio built with HTML and CSS to showcase skills, projects, and professional contact details.</div>
-                    <span class="project-label">HTML / CSS</span>
-                </div>
-                <div class="project-item">
-                    <div class="project-title">Responsive Landing Page</div>
-                    <div class="project-description">A responsive landing page designed for mobile and desktop users, with a focus on clean layout and brand consistency.</div>
-                    <span class="project-label">Web Design</span>
-                </div>
-                <div class="project-item">
-                    <div class="project-title">Interactive Web UI</div>
-                    <div class="project-description">A user interface prototype with interactive elements and polished visuals created using modern CSS techniques.</div>
-                    <span class="project-label">JavaScript</span>
-                </div>
-            </div>
-        </section>
+      <div class="hero-card">
+        <img src="priyadharshini.jpeg" alt="Priya Dharshini" />
+        <div class="stat-grid">
+          <div class="stat"><strong>10+</strong><span>Web Projects</span></div>
+          <div class="stat"><strong>100%</strong><span>Client Focus</span></div>
+        </div>
+      </div>
+    </header>
 
-        <section id="contact" class="card" style="margin-top: 24px;">
-            <h2 class="section-title">Contact</h2>
-            <p class="section-intro">Interested in working together? Send a message and I will respond as soon as possible.</p>
-            <div class="profile-list">
-                <div class="profile-item"><strong>Email:</strong> priya@example.com</div>
-                <div class="profile-item"><strong>Phone:</strong> +91 98765 43210</div>
-                <div class="profile-item"><strong>LinkedIn:</strong> linkedin.com/in/priyadharshini</div>
-            </div>
-        </section>
+    <section id="about" class="card">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-text">I’m a passionate web developer who enjoys crafting visually appealing and highly functional experiences across modern devices. I blend creativity, structure, and attention to detail to build websites that look professional and feel effortless to use.</p>
+      <div class="about-grid">
+        <div class="info-list">
+          <div class="info-item"><strong>Location:</strong> Chennai, India</div>
+          <div class="info-item"><strong>Specialization:</strong> Front-End Development & UI Design</div>
+          <div class="info-item"><strong>Education:</strong> Student pursuing a strong foundation in technology and design</div>
+        </div>
+        <div class="info-list">
+          <div class="info-item"><strong>Tools:</strong> HTML, CSS, JavaScript, VS Code</div>
+          <div class="info-item"><strong>Style:</strong> Clean, modern, responsive, user-centered</div>
+          <div class="info-item"><strong>Approach:</strong> Thoughtful design + reliable performance</div>
+        </div>
+      </div>
+    </section>
 
-        <footer>
-            <p>&copy; 2026 Priya Tharshini. Built with HTML and CSS.</p>
-        </footer>
-    </div>
+    <section id="skills" class="card">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-text">A strong combination of visual design and front-end development skills helps me bring ideas to life with clarity and confidence.</p>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>HTML5</h3>
+          <p>Semantic structure and clean page organization for professional websites.</p>
+        </div>
+        <div class="skill-card">
+          <h3>CSS3</h3>
+          <p>Modern layouts, animations, responsiveness, and polished interfaces.</p>
+        </div>
+        <div class="skill-card">
+          <h3>JavaScript</h3>
+          <p>Interactive features and user-friendly behavior for engaging websites.</p>
+        </div>
+        <div class="skill-card">
+          <h3>UI/UX</h3>
+          <p>Design thinking and attention to detail for smooth, attractive experiences.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Services</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Personal Portfolio</h3>
+          <p>Professional portfolio websites that highlight your work and personality.</p>
+        </div>
+        <div class="service-card">
+          <h3>Business Landing Pages</h3>
+          <p>Conversion-focused pages that communicate your message clearly and visually.</p>
+        </div>
+        <div class="service-card">
+          <h3>Responsive Design</h3>
+          <p>Beautiful websites that adapt seamlessly across mobile, tablet, and desktop.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="card">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>Modern Portfolio</h3>
+          <p>A sleek personal website designed for a strong first impression and smooth browsing experience.</p>
+          <a href="#">HTML / CSS Project</a>
+        </div>
+        <div class="project-card">
+          <h3>Creative Landing Page</h3>
+          <p>A stylish landing page with elegant sections, strong typography, and modern visuals.</p>
+          <a href="#">UI Design Project</a>
+        </div>
+        <div class="project-card">
+          <h3>Interactive Web UI</h3>
+          <p>An engaging interface built with interactive elements and polished visual hierarchy.</p>
+          <a href="#">JavaScript Project</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="card">
+      <h2 class="section-title">Contact Me</h2>
+      <p class="section-text">Let’s build something impressive together. Reach out for collaboration, freelance work, or a new project idea.</p>
+      <div class="contact-layout">
+        <div class="info-list">
+          <div class="info-item"><strong>Email:</strong> priyadharshini@example.com</div>
+          <div class="info-item"><strong>Phone:</strong> +91 98765 43210</div>
+          <div class="info-item"><strong>LinkedIn:</strong> linkedin.com/in/priyadharshini</div>
+        </div>
+        <form>
+          <input type="text" placeholder="Your Name" />
+          <input type="email" placeholder="Your Email" />
+          <textarea placeholder="Write your message..."></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Priya Dharshini. Crafted with care and creativity.</p>
+    </footer>
+  </div>
 </body>
 </html>
+

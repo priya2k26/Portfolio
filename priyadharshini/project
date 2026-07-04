@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOPE3 Services 2.0 - Project Status</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    padding:30px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    border-radius:15px;
+    padding:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+    color:#0d47a1;
+    margin-bottom:10px;
+}
+
+.status{
+    text-align:center;
+    display:inline-block;
+    background:#ff9800;
+    color:#fff;
+    padding:8px 18px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+.center{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+h2{
+    color:#1565c0;
+    margin-top:20px;
+    margin-bottom:10px;
+}
+
+p{
+    line-height:1.8;
+    color:#444;
+}
+
+ul{
+    margin-left:25px;
+    line-height:2;
+}
+
+.footer{
+    text-align:center;
+    margin-top:30px;
+    color:#777;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>HOPE3 Services 2.0</h1>
+
+<div class="center">
+<span class="status">Project In Progress</span>
+</div>
+
+<h2>Project Overview</h2>
+<p>
+HOPE3 Services 2.0 is currently under development. The main goal of this project
+is to create an easy-to-use service management platform for customers and administrators.
+</p>
+
+<h2>Current Status</h2>
+<ul>
+<li>Project Planning Completed</li>
+<li>Requirements Collected</li>
+<li>UI Design Completed</li>
+<li>Development In Progress</li>
+</ul>
+
+<h2>Future Features</h2>
+<ul>
+<li>User Login & Registration</li>
+<li>Service Booking</li>
+<li>Customer Management</li>
+<li>Payment Integration</li>
+<li>Admin Dashboard</li>
+<li>Reports & Analytics</li>
+<li>Notifications</li>
+</ul>
+
+<h2>Expected Outcome</h2>
+<p>
+After completion, HOPE3 Services 2.0 will provide a fast, secure, and user-friendly
+platform to manage services efficiently while improving customer satisfaction.
+</p>
+
+<div class="footer">
+© 2026 HOPE3 Services 2.0 | Project Status
+</div>
+
+</div>
+
+</body>
+</html>

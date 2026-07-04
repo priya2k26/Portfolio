@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Number Range Challenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-icon">✦</span>
+          Lumière Salon
+        </a>
+        <nav class="nav">
+          <a href="index.html" class="nav-link">Services</a>
+          <a href="index.html#cart" class="nav-link">Cart</a>
+          <a href="game.html" class="nav-link active">Game</a>
+          <a href="admin.html" class="nav-link nav-admin">Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero game-hero">
+        <div class="container">
+          <p class="eyebrow">Number Game</p>
+          <h1>Number Range Challenge</h1>
+          <p class="hero-sub">Choose numbers and force the opponent to exceed 100. Play against the computer or a friend.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container game-layout">
+          <div class="game-panel">
+            <div class="panel-head">
+              <h2>Game setup</h2>
+            </div>
+            <div class="game-card">
+              <div class="game-field">
+                <label for="modeSelect">Mode</label>
+                <select id="modeSelect">
+                  <option value="single">Single Player</option>
+                  <option value="two-player">Two Player</option>
+                </select>
+              </div>
+              <div class="game-status" id="gameStatus">
+                <strong>Ready to play.</strong>
+                <p>Player 1 starts by choosing any number from 1 to 10.</p>
+              </div>
+              <div class="game-stats">
+                <div>
+                  <span>Current range</span>
+                  <strong id="currentRange">1–10</strong>
+                </div>
+                <div>
+                  <span>Last result</span>
+                  <strong id="lastResult">—</strong>
+                </div>
+              </div>
+              <form id="gameForm" class="game-form">
+                <div class="game-field">
+                  <label for="gameNumberInput">Choose your number</label>
+                  <input id="gameNumberInput" type="number" min="1" step="1" required />
+                </div>
+                <button class="btn btn-primary btn-full" type="submit" id="playButton">Play</button>
+              </form>
+              <button class="btn btn-secondary btn-full" id="restartButton" type="button">Restart Game</button>
+            </div>
+          </div>
+
+          <div class="game-panel">
+            <div class="panel-head">
+              <h2>Rules & progress</h2>
+            </div>
+            <div class="game-card">
+              <div class="game-rules">
+                <ol>
+                  <li>Player 1 chooses any number between 1 and 10.</li>
+                  <li>Player 2 adds 10 and says the result.</li>
+                  <li>Player 1 chooses any number from the last result up to +10.</li>
+                  <li>The first player to say a number greater than 100 loses.</li>
+                </ol>
+              </div>
+              <div class="game-score">
+                <div>
+                  <span>Player 1 wins</span>
+                  <strong id="playerOneScore">0</strong>
+                </div>
+                <div>
+                  <span>Player 2 wins</span>
+                  <strong id="playerTwoScore">0</strong>
+                </div>
+              </div>
+              <div class="game-log" id="gameLog">
+                <p class="empty-state">Game log will appear here.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2026 Lumière Salon. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="js/game.js"></script>
+  </body>
+</html>
